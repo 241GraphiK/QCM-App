@@ -20,15 +20,30 @@ async function startQuiz() {
   }
   timeLeft = duration * 60; // convertir en secondes
 
+  // 📂 Récupérer le module choisi
+  const quizFile = document.getElementById("quiz-select").value;
+
+  // 🔹 Mettre à jour le titre <h1> avec le module choisi
+  const quizTitle = document.querySelector("h1");
+  switch (quizFile) {
+    case "questions_module1.json":
+      quizTitle.textContent = "QCM - Composantes de l'UC";
+      break;
+    case "questions_module2.json":
+      quizTitle.textContent = "QCM - Internet et ses services";
+      break;
+    case "questions_module3.json":
+      quizTitle.textContent = "QCM - Architecture logicielle";
+      break;
+    default:
+      quizTitle.textContent = "QCM - Choisissez votre module";
+  }
+
   try {
-    const res = await fetch("questions.json");
+    const res = await fetch(quizFile);
     questions = await res.json();
-
-    // ✅ Injecter les nouvelles questions (9, 15 et 30)
-    injectMemoryQuestions();
-
   } catch (err) {
-    alert("Impossible de charger questions.json !");
+    alert("Impossible de charger " + quizFile + " !");
     return;
   }
 
@@ -38,31 +53,6 @@ async function startQuiz() {
 
   renderQuiz();
   startTimer(); // ⏱️ Lancer le timer
-}
-
-// 🔄 Remplacement des questions 9, 15 et 30
-function injectMemoryQuestions() {
-  const replacements = {
-    8: {
-      question: "Combien de bits contient un octet ?",
-      options: ["4 bits", "8 bits", "16 bits", "1024 bits"],
-      answer: 1
-    },
-    14: {
-      question: "Quelle est la taille d’un kibi-octet (KiO) ?",
-      options: ["1000 octets", "1024 octets", "10⁶ octets", "2⁴ octets"],
-      answer: 1
-    },
-    29: {
-      question: "Combien d’octets contient un méga-octet (MO) selon les puissances de 10 ?",
-      options: ["1024 octets", "1 048 576 octets", "1 000 000 octets", "10⁹ octets"],
-      answer: 2
-    }
-  };
-
-  for (const index in replacements) {
-    questions[index] = replacements[index];
-  }
 }
 
 // 🎨 Affichage des questions
@@ -145,7 +135,7 @@ async function submitQuiz() {
 
   // Affichage du score
   document.getElementById("result").innerText =
-    `${username}, votre score est : ${score}/20`;
+    `${username}, votre score est : ${score}/${questions.length / 2}`;
 
   // 📤 Envoi vers backend Render
   try {

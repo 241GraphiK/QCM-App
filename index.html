@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QCM Module 3</title>
+  <title>QCM Multi-modules</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Logo -->
   <header class="logo-header">
     <img src="XDesign-logo.png" alt="XDesign Logo" class="logo-img">
   </header>
 
-  <h1>QCM - Composantes de l'UC</h1>
+  <!-- 🔹 Le titre sera mis à jour automatiquement par script.js -->
+  <h1>QCM - Choisissez votre module</h1>
 
   <!-- Écran de démarrage -->
   <div id="start-screen">
@@ -21,6 +23,14 @@
     <!-- ⏱️ Champ pour choisir la durée -->
     <label for="quiz-duration">Durée du quiz (minutes) :</label>
     <input type="number" id="quiz-duration" value="20" min="1"><br><br>
+
+    <!-- 📂 Sélection du module -->
+    <label for="quiz-select">Choisissez un module :</label>
+    <select id="quiz-select">
+      <option value="questions_module1.json">Module 1 - Composantes de l'UC</option>
+      <option value="questions_module2.json">Module 2 - Internet et ses services</option>
+      <option value="questions_module3.json">Module 3 - Architecture logicielle</option>
+    </select><br><br>
 
     <button onclick="startQuiz()">Démarrer le QCM</button>
   </div>

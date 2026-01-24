@@ -3,6 +3,7 @@ let userAnswers = [];
 let username = "";
 let timerInterval;
 let timeLeft = 0; // sera défini selon le choix utilisateur
+let quizFile = ""; // 🔹 module choisi
 
 // 🚀 Démarrage du quiz
 async function startQuiz() {
@@ -21,7 +22,7 @@ async function startQuiz() {
   timeLeft = duration * 60; // convertir en secondes
 
   // 📂 Récupérer le module choisi
-  const quizFile = document.getElementById("quiz-select").value;
+  quizFile = document.getElementById("quiz-select").value;
 
   // 🔹 Mettre à jour le titre <h1> avec le module choisi
   const quizTitle = document.querySelector("h1");
@@ -139,12 +140,18 @@ async function submitQuiz() {
 
   // 📤 Envoi vers backend Render
   try {
-    console.log("📤 Envoi :", { username, answers: userAnswers, score });
+    console.log("📤 Envoi :", { username, answers: userAnswers, score, module: quizFile, duration: timeLeft });
 
     const response = await fetch("https://qcm-app.onrender.com/api/results", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, answers: userAnswers, score })
+      body: JSON.stringify({ 
+        username, 
+        answers: userAnswers, 
+        score, 
+        module: quizFile,   // 🔹 module choisi
+        duration: timeLeft  // 🔹 durée restante en secondes
+      })
     });
 
     if (!response.ok) {

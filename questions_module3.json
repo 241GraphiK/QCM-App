@@ -1,0 +1,402 @@
+[
+  {
+    "question": "Qu’est-ce qu’un logiciel ?",
+    "options": [
+      "Un périphérique externe",
+      "Ensemble de programmes destinés à effectuer un traitement sur ordinateur",
+      "Une mémoire vive",
+      "Ensemble de composants matériels"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Quel est le rôle principal d’un système d’exploitation ?",
+    "options": [
+      "Gérer les ressources matérielles et logicielles",
+      "Créer des fichiers multimédias",
+      "Envoyer des emails",
+      "Protéger uniquement contre les virus"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Donnez un exemple de logiciel applicatif.",
+    "options": [
+      "Microsoft Word",
+      "Linux",
+      "Windows",
+      "BIOS"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Windows est un système d’exploitation créé par…",
+    "options": [
+      "Google",
+      "Apple",
+      "Microsoft",
+      "IBM"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle combinaison de touches ouvre l’Explorateur Windows ?",
+    "options": [
+      "Windows + E",
+      "Shift + Esc",
+      "Alt + Tab",
+      "Ctrl + E"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Le Bureau de Windows sert principalement à…",
+    "options": [
+      "Afficher les applications, fichiers et dossiers",
+      "Modifier le BIOS",
+      "Stocker les fichiers supprimés",
+      "Installer des périphériques"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quel est le rôle de la corbeille ?",
+    "options": [
+      "Créer des fichiers",
+      "Installer des logiciels",
+      "Mettre à jour Windows",
+      "Stocker temporairement les fichiers supprimés"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Quelle extension correspond à un fichier Word ?",
+    "options": [
+      ".exe",
+      ".xls",
+      ".ppt",
+      ".docx"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Android est basé sur quel noyau ?",
+    "options": [
+      "Mac OS",
+      "Windows",
+      "Unix",
+      "Linux"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Le menu Démarrer permet de…",
+    "options": [
+      "Accéder aux applications et paramètres",
+      "Éteindre l’écran",
+      "Changer le disque dur",
+      "Modifier le BIOS"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Qu’est-ce qu’un fichier ?",
+    "options": [
+      "Un antivirus",
+      "Une unité de stockage d’informations",
+      "Un logiciel système",
+      "Un périphérique"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Qu’est-ce qu’un dossier ?",
+    "options": [
+      "Un périphérique",
+      "Un espace de rangement pour fichiers",
+      "Un fichier texte",
+      "Un logiciel de sécurité"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Quelle est la version actuelle de Windows (2025) ?",
+    "options": [
+      "Windows 8",
+      "Windows 7",
+      "Windows 11",
+      "Windows 10"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Linux est développé par…",
+    "options": [
+      "Google",
+      "Communauté libre",
+      "Microsoft",
+      "Apple"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Mac OS est conçu par…",
+    "options": [
+      "IBM",
+      "Microsoft",
+      "Apple",
+      "Google"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle est la différence entre logiciel système et logiciel applicatif ?",
+    "options": [
+      "Le logiciel système est toujours gratuit",
+      "Le logiciel système gère le matériel, le logiciel applicatif aide l’utilisateur à accomplir des tâches",
+      "Le logiciel applicatif gère le matériel, le logiciel système aide l’utilisateur",
+      "Les deux sont identiques"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Citez deux fonctions principales d’un système d’exploitation.",
+    "options": [
+      "Installer des virus et supprimer des fichiers",
+      "Créer des vidéos et envoyer des emails",
+      "Gérer les ressources et synchroniser les programmes",
+      "Dessiner et imprimer"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle version de Windows a introduit le bouton Démarrer ?",
+    "options": [
+      "Windows 10",
+      "Windows 3.0",
+      "Windows 95",
+      "Windows XP"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle version de Windows est réputée pour sa stabilité et sa longévité ?",
+    "options": [
+      "Windows XP",
+      "Windows Vista",
+      "Windows ME",
+      "Windows 8"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quelles sont les caractéristiques essentielles de Windows 11 ?",
+    "options": [
+      "Interface intuitive, sécurité renforcée, multitâche",
+      "Pas de support réseau",
+      "Incompatibilité avec les logiciels",
+      "Interface texte uniquement"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Qu’est-ce qu’une interface graphique (GUI) ?",
+    "options": [
+      "Un écran noir avec des lignes de commande",
+      "Un système de fichiers",
+      "Un antivirus",
+      "Une interface avec icônes, fenêtres et menus"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Quelle est la fonction du DNS dans la navigation Internet ?",
+    "options": [
+      "Protéger contre les virus",
+      "Gérer les fichiers locaux",
+      "Envoyer des emails",
+      "Traduire les noms de domaine en adresses IP"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Comment créer un dossier sous Windows ?",
+    "options": [
+      "Alt + F4",
+      "Clic droit > Nouveau > Dossier",
+      "F1",
+      "Ctrl + D"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Comment renommer un fichier ?",
+    "options": [
+      "Ctrl + C",
+      "Supprimer",
+      "Double clic",
+      "Clic droit > Renommer"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Quelle est la différence entre copier et couper un fichier ?",
+    "options": [
+      "Copier duplique, couper déplace",
+      "Copier supprime, couper sauvegarde",
+      "Aucune différence",
+      "Copier renomme, couper compresse"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Qu’est-ce qu’un pilote (driver) ?",
+    "options": [
+      "Un langage de programmation",
+      "Un programme de traitement de texte",
+      "Un logiciel qui permet au système d’exploitation de communiquer avec un périphérique",
+      "Un protocole réseau"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Donnez un exemple de logiciel de sécurité.",
+    "options": [
+      "Word",
+      "Excel",
+      "Avast Antivirus",
+      "Paint"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle est la fonction de l’Explorateur Windows ?",
+    "options": [
+      "Programmer en Python",
+      "Naviguer dans les fichiers et dossiers",
+      "Écouter de la musique",
+      "Créer des vidéos"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Quelle est la différence entre Word et Excel ?",
+    "options": [
+      "Excel est un navigateur",
+      "Word est pour le texte, Excel pour les tableaux",
+      "Ils sont identiques",
+      "Word est un antivirus"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Qu’est-ce qu’un antivirus ?",
+    "options": [
+      "Un périphérique",
+      "Un logiciel de traitement de texte",
+      "Un logiciel de sécurité qui protège contre les programmes malveillants",
+      "Un système d’exploitation"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Pourquoi Windows 95 est-il considéré comme une révolution ?",
+    "options": [
+      "Premier système Linux",
+      "Création de l’interface graphique",
+      "Introduction du bouton Démarrer et de la barre des tâches",
+      "Ajout de l’antivirus intégré"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Comparez Windows et Linux en termes de personnalisation.",
+    "options": [
+      "Linux est plus personnalisable que Windows",
+      "Windows est plus personnalisable que Linux",
+      "Windows est open source",
+      "Les deux sont identiques"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Pourquoi Mac OS est-il considéré comme sécurisé ?",
+    "options": [
+      "Écosystème fermé et contrôlé par Apple",
+      "Il est basé sur Android",
+      "Il est gratuit",
+      "Il utilise Windows Defender"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quelle est la différence entre BIOS et UEFI ?",
+    "options": [
+      "UEFI est plus ancien que BIOS",
+      "BIOS est plus rapide que UEFI",
+      "Ils sont identiques",
+      "UEFI est plus moderne et graphique que le BIOS"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Quel est le rôle des paramètres Windows 11 dans la sécurité ?",
+    "options": [
+      "Créer des fichiers",
+      "Configurer les mises à jour, antivirus et confidentialité",
+      "Installer des jeux",
+      "Changer le clavier"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Pourquoi dit-on que le système d’exploitation est une « couche logicielle » ?",
+    "options": [
+      "Il est visible à l’écran",
+      "Il est installé sur un CD",
+      "Il est un périphérique",
+      "Il se situe entre le matériel et les applications"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Donnez un exemple d’utilisation de Linux dans les serveurs.",
+    "options": [
+      "Serveurs web comme Apache ou Nginx",
+      "Traitement de texte",
+      "Montage vidéo",
+      "Jeux vidéo"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quelle est la différence entre multitâche et multiprogrammation ?",
+    "options": [
+      "Multiprogrammation est pour les jeux",
+      "Multitâche est plus lent",
+      "Multitâche exécute plusieurs tâches, multiprogrammation gère plusieurs programmes",
+      "Ce sont des synonymes"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Pourquoi la gestion des fichiers est-elle essentielle dans un SE ?",
+    "options": [
+      "Pour naviguer sur Internet",
+      "Pour envoyer des emails",
+      "Pour organiser, stocker et accéder aux données efficacement",
+      "Pour jouer à des jeux"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Pourquoi les mises à jour régulières sont-elles importantes dans Windows 11 ?",
+    "options": [
+      "Pour supprimer les fichiers inutiles",
+      "Pour corriger les failles de sécurité et améliorer les performances",
+      "Pour installer des jeux",
+      "Pour désactiver les antivirus"
+    ],
+    "answer": 1
+  }
+]

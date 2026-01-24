@@ -1,0 +1,402 @@
+[
+  {
+    "question": "Que signifie l’acronyme Internet ?",
+    "options": [
+      "Interconnexion de réseaux",
+      "Interface réseau",
+      "International Network",
+      "Interphone numérique"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quel protocole est utilisé pour l’échange de données sur Internet ?",
+    "options": [
+      "FTP",
+      "SMTP",
+      "TCP/IP",
+      "DNS"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quel est l’ancêtre d’Internet ?",
+    "options": [
+      "Intranet",
+      "ARPANET",
+      "Usenet",
+      "WWW"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Qui a inventé le World Wide Web ?",
+    "options": [
+      "Tim Berners-Lee",
+      "Larry Page",
+      "Steve Jobs",
+      "Bill Gates"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Que signifie WWW ?",
+    "options": [
+      "Wide Web World",
+      "World Wide Web",
+      "Wide World Web",
+      "Web World Wide"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Quel protocole est utilisé pour afficher les pages web ?",
+    "options": [
+      "FTP",
+      "SMTP",
+      "POP3",
+      "HTTP"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Qu’est-ce qu’un email ?",
+    "options": [
+      "Un moteur de recherche",
+      "Un protocole réseau",
+      "Un courrier électronique",
+      "Un fichier texte"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Donnez un exemple de webmail.",
+    "options": [
+      "Lotus Notes",
+      "Outlook",
+      "Gmail",
+      "Thunderbird"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle est la fonction principale d’un navigateur ?",
+    "options": [
+      "Afficher des pages web",
+      "Créer des fichiers",
+      "Envoyer des emails",
+      "Installer des logiciels"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Citez deux navigateurs populaires.",
+    "options": [
+      "Chrome et Firefox",
+      "Linux et Windows",
+      "Word et Excel",
+      "Yahoo et Bing"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Que signifie FTP ?",
+    "options": [
+      "Fast Transmission Process",
+      "Full Text Program",
+      "File Transfer Protocol",
+      "Free Transfer Package"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Qu’est-ce qu’un forum de discussion ?",
+    "options": [
+      "Un moteur de recherche",
+      "Un protocole réseau",
+      "Un antivirus",
+      "Un espace d’échange de messages"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Qu’est-ce qu’un spam ?",
+    "options": [
+      "Un fichier compressé",
+      "Un protocole réseau",
+      "Un logiciel libre",
+      "Un courrier indésirable"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Qu’est-ce qu’un moteur de recherche ?",
+    "options": [
+      "Un navigateur",
+      "Un logiciel pour trouver des ressources sur Internet",
+      "Un protocole réseau",
+      "Un antivirus"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Donnez un exemple de réseau social.",
+    "options": [
+      "Excel",
+      "Linux",
+      "Outlook",
+      "Facebook"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Quelle est la différence entre un logiciel de messagerie et un webmail ?",
+    "options": [
+      "Le logiciel est installé sur l’ordinateur, le webmail est accessible via navigateur",
+      "Le logiciel est gratuit",
+      "Ils sont identiques",
+      "Le webmail est plus sécurisé"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Citez deux avantages de la messagerie électronique.",
+    "options": [
+      "Confidentialité et lenteur",
+      "Complexité et coût élevé",
+      "Pas d’archivage",
+      "Rapidité et faible coût"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Citez deux inconvénients de la messagerie électronique.",
+    "options": [
+      "Spam et virus",
+      "Rapidité et simplicité",
+      "Fiabilité et économie",
+      "Archivage et gain de temps"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Qu’est-ce qu’un serveur de messagerie ?",
+    "options": [
+      "Un protocole réseau",
+      "Un navigateur",
+      "Un antivirus",
+      "Un ordinateur qui gère l’envoi et la réception des emails"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Quelle est la différence entre un forum privé et un forum public ?",
+    "options": [
+      "Privé gratuit, public payant",
+      "Privé basé sur email, public accessible à tous via Usenet",
+      "Privé sécurisé, public non sécurisé",
+      "Aucune différence"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Qu’est-ce que l’IRC ?",
+    "options": [
+      "Un moteur de recherche",
+      "Messagerie instantanée en temps réel",
+      "Un protocole de transfert de fichiers",
+      "Un antivirus"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Qu’est-ce qu’un hoax ?",
+    "options": [
+      "Un logiciel libre",
+      "Un protocole réseau",
+      "Un moteur de recherche",
+      "Un canular diffusé par email"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Qu’est-ce que le phishing ?",
+    "options": [
+      "Un moteur de recherche",
+      "Un protocole réseau",
+      "Une technique d’hameçonnage pour voler des données personnelles",
+      "Un antivirus"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Quelle est la différence entre HTTP et HTTPS ?",
+    "options": [
+      "Ils sont identiques",
+      "HTTPS est sécurisé par chiffrement SSL/TLS",
+      "HTTP est plus rapide",
+      "HTTPS est plus ancien"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Qu’est-ce qu’un annuaire de recherche ?",
+    "options": [
+      "Un protocole réseau",
+      "Un outil qui classe les sites par thèmes",
+      "Un moteur de recherche",
+      "Un antivirus"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Donnez deux exemples de moteurs de recherche.",
+    "options": [
+      "Google et Bing",
+      "Linux et Windows",
+      "Yahoo Mail et Gmail",
+      "Word et Excel"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quelle est la différence entre un moteur de recherche et un méta-moteur ?",
+    "options": [
+      "Le moteur est plus rapide",
+      "Le méta-moteur est un antivirus",
+      "Le méta-moteur interroge plusieurs moteurs à la fois",
+      "Ils sont identiques"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Qu’est-ce que le cloud computing ?",
+    "options": [
+      "Un moteur de recherche",
+      "Un antivirus",
+      "Un protocole réseau",
+      "Stockage et traitement de données en ligne"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Qu’est-ce qu’un réseau social numérique ?",
+    "options": [
+      "Plateforme de partage et d’interaction en ligne",
+      "Un moteur de recherche",
+      "Un antivirus",
+      "Un protocole réseau"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Donnez deux exemples de services offerts par Internet.",
+    "options": [
+      "Email et FTP",
+      "Word et Excel",
+      "Linux et Windows",
+      "BIOS et UEFI"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Pourquoi Arpanet était conçu comme un réseau décentralisé ?",
+    "options": [
+      "Pour remplacer le téléphone",
+      "Pour résister en cas de guerre ou sabotage",
+      "Pour être gratuit",
+      "Pour être plus rapide"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Pourquoi Internet est-il une révolution dans les années 1990 ?",
+    "options": [
+      "Ouverture au grand public avec le WWW",
+      "Introduction du BIOS",
+      "Apparition de Windows XP",
+      "Création de Linux"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Comparez logiciels de messagerie et webmails.",
+    "options": [
+      "Ils sont identiques",
+      "Logiciel gratuit, webmail payant",
+      "Logiciel sécurisé, webmail non",
+      "Logiciel installé, webmail via navigateur"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Expliquez le rôle du protocole TCP/IP.",
+    "options": [
+      "Protéger contre les virus",
+      "Créer des fichiers",
+      "Assurer la transmission et l’adressage des données sur Internet",
+      "Afficher des pages web"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Pourquoi le WWW est-il confondu avec Internet ?",
+    "options": [
+      "Parce que c’est le service le plus utilisé",
+      "Parce qu’il est plus ancien",
+      "Parce qu’il est un protocole réseau",
+      "Parce qu’il est un antivirus"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Quels sont les risques liés au phishing ?",
+    "options": [
+      "Accélération de la connexion Internet",
+      "Création de fichiers multimédias",
+      "Vol de données personnelles et usurpation d’identité",
+      "Amélioration de la sécurité"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Comparez Google et Bing en termes de popularité.",
+    "options": [
+      "Bing est plus utilisé que Google",
+      "Bing n’existe plus",
+      "Google est plus utilisé que Bing",
+      "Ils ont la même part de marché"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Expliquez l’importance des réseaux sociaux dans la société moderne.",
+    "options": [
+      "Ils favorisent la communication et le partage",
+      "Ils sont uniquement utilisés par les entreprises",
+      "Ils remplacent les systèmes d’exploitation",
+      "Ils servent à créer des fichiers locaux"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Pourquoi la confidentialité est-elle un enjeu majeur dans la messagerie électronique ?",
+    "options": [
+      "Pour supprimer les fichiers inutiles",
+      "Pour améliorer la vitesse des navigateurs",
+      "Pour accélérer la connexion Internet",
+      "Pour protéger les données personnelles des utilisateurs"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Analysez l’impact du streaming vidéo sur l’évolution d’Internet.",
+    "options": [
+      "Il augmente la consommation de bande passante",
+      "Il réduit la vitesse des emails",
+      "Il bloque les moteurs de recherche",
+      "Il supprime les navigateurs"
+    ],
+    "answer": 0
+  }
+]

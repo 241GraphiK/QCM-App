@@ -14,7 +14,10 @@ app.use(cors({
 }));
 
 // Connexion MongoDB Atlas
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(process.env.MONGO_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
   .then(() => console.log("✅ Connecté à MongoDB Atlas"))
   .catch(err => console.error("❌ Erreur MongoDB:", err));
 
@@ -27,11 +30,17 @@ app.get("/", (req, res) => {
 app.post("/api/results", async (req, res) => {
   try {
     console.log("📩 Requête reçue :", req.body); // log pour debug
-    const { username, answers, score } = req.body;
-    const result = new Result({ username, answers, score });
+    const { username, answers, score, module, duration } = req.body;
+
+    if (!username || score === undefined || !module || !duration) {
+      return res.status(400).json({ error: "Données invalides" });
+    }
+
+    const result = new Result({ username, answers, score, module, duration });
     await result.save();
+
     console.log("✅ Résultat enregistré :", result);
-    res.status(201).json({ message: "Résultat enregistré !" });
+    res.status(201).json({ message: "Résultat enregistré !", result });
   } catch (err) {
     console.error("❌ Erreur sauvegarde:", err);
     res.status(500).json({ error: err.message });

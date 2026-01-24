@@ -8,28 +8,37 @@
 </head>
 <body>
   <header class="logo-header">
-  <img src="XDesign-logo.png" alt="XDesign Logo" class="logo-img">
-</header>
+    <img src="XDesign-logo.png" alt="XDesign Logo" class="logo-img">
+  </header>
+
   <h1>QCM - Composantes de l'UC</h1>
-  
+
   <!-- Écran de démarrage -->
   <div id="start-screen">
     <label for="username">Entrez votre nom :</label>
-    <input type="text" id="username" name="username" required>
+    <input type="text" id="username" name="username" required><br><br>
+
+    <!-- ⏱️ Champ pour choisir la durée -->
+    <label for="quiz-duration">Durée du quiz (minutes) :</label>
+    <input type="number" id="quiz-duration" value="20" min="1"><br><br>
+
     <button onclick="startQuiz()">Démarrer le QCM</button>
   </div>
-  
+
+  <!-- Timer -->
+  <div id="timer" style="font-size:18px; font-weight:bold; color:red;"></div>
+
   <!-- Conteneur du QCM -->
   <div id="quiz-container" class="hidden"></div>
-  
+
   <!-- Bouton de soumission -->
   <div id="submit-section" class="hidden">
     <button onclick="submitQuiz()">Enregistrer et envoyer</button>
   </div>
-  
+
   <!-- Résultat -->
   <div id="result"></div>
-  
+
   <!-- Script JS -->
   <script src="script.js"></script>
 </body>

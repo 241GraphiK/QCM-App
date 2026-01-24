@@ -99,7 +99,7 @@
     "options": ["L'ordinateur démarre normalement", "Le système d'exploitation ne peut pas se lancer", "La carte graphique cesse de fonctionner", "La mémoire vive se réinitialise"],
     "answer": 1
   },
-    {
+  {
     "question": "Pourquoi la fréquence d'horloge seule ne suffit pas à mesurer la puissance d'un processeur ?",
     "options": ["Parce que la RAM est plus importante", "Parce que le nombre de cœurs et l'architecture influencent aussi les performances", "Parce que le disque dur détermine la vitesse", "Parce que le BIOS limite la fréquence"],
     "answer": 1
@@ -188,5 +188,15 @@
     "question": "Quel est l'impact d'une mauvaise configuration des bus d'adresses ?",
     "options": ["Les composants ne peuvent pas accéder correctement à la mémoire", "Le disque dur devient inutilisable", "Le BIOS cesse de fonctionner", "La carte graphique ne produit plus d'image"],
     "answer": 0
-  }
+  },
+  {
+  "question": "Quel est le rôle du système d'exploitation dans un ordinateur ?",
+  "options": ["Gérer les périphériques et les ressources", "Produire du son", "Refroidir le processeur", "Stocker des données permanentes"],
+  "answer": 0
+},
+{
+  "question": "Pourquoi les mises à jour logicielles sont importantes ?",
+  "options": ["Elles améliorent la sécurité et corrigent des bugs", "Elles produisent du son", "Elles remplacent la mémoire vive", "Elles augmentent la taille du disque dur"],
+  "answer": 0
+}
 ]

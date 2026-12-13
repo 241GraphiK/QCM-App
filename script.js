@@ -4,47 +4,53 @@ let username = "";
 let timerInterval = null;
 let timeLeft = 0;
 let totalDurationSeconds = 0;
+let deadlineAt = 0;
 let quizFile = "";
+let attemptId = "";
+let isStarting = false;
 let isSubmitting = false;
 let hasSubmitted = false;
 
 const API_URL = "https://qcm-app.onrender.com/api/results";
 
 async function startQuiz() {
-  if (isSubmitting) return;
-
-  username = document.getElementById("username").value.trim();
-  if (!username || username.length > 40) {
-    alert("Veuillez saisir un nom de 1 à 40 caractères.");
-    return;
-  }
-
-  const durationMinutes = Number.parseInt(
-    document.getElementById("quiz-duration").value,
-    10
-  );
-  if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 60) {
-    alert("Choisissez une durée comprise entre 1 et 60 minutes.");
-    return;
-  }
-
-  quizFile = document.getElementById("quiz-select").value;
-  totalDurationSeconds = durationMinutes * 60;
-  timeLeft = totalDurationSeconds;
-  hasSubmitted = false;
-  isSubmitting = false;
-  userAnswers = [];
-
-  const titles = {
-    "questions_module1.json": "QCM - Composantes de l'UC",
-    "questions_module2.json": "QCM - Internet et ses services",
-    "questions_module3.json": "QCM - Architecture logicielle"
-  };
-
-  document.querySelector("h1").textContent =
-    titles[quizFile] || "QCM - Choisissez votre module";
+  if (isStarting || isSubmitting) return;
+  isStarting = true;
 
   try {
+    username = document.getElementById("username").value.trim();
+    if (!username || username.length > 40) {
+      alert("Veuillez saisir un nom de 1 à 40 caractères.");
+      return;
+    }
+
+    const durationMinutes = Number.parseInt(
+      document.getElementById("quiz-duration").value,
+      10
+    );
+    if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 60) {
+      alert("Choisissez une durée comprise entre 1 et 60 minutes.");
+      return;
+    }
+
+    quizFile = document.getElementById("quiz-select").value;
+    totalDurationSeconds = durationMinutes * 60;
+    timeLeft = totalDurationSeconds;
+    deadlineAt = 0;
+    attemptId = crypto.randomUUID();
+    hasSubmitted = false;
+    isSubmitting = false;
+    userAnswers = [];
+
+    const titles = {
+      "questions_module1.json": "QCM - Composantes de l'UC",
+      "questions_module2.json": "QCM - Internet et ses services",
+      "questions_module3.json": "QCM - Architecture logicielle"
+    };
+
+    document.querySelector("h1").textContent =
+      titles[quizFile] || "QCM - Choisissez votre module";
+
     const response = await fetch(quizFile);
     if (!response.ok) throw new Error("Chargement impossible");
     const loadedQuestions = await response.json();
@@ -63,18 +69,18 @@ async function startQuiz() {
     }
 
     questions = loadedQuestions;
+    document.getElementById("result").textContent = "";
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("quiz-container").classList.remove("hidden");
+    document.getElementById("submit-section").classList.remove("hidden");
+
+    renderQuiz();
+    startTimer();
   } catch {
     alert("Impossible de charger correctement le module sélectionné.");
-    return;
+  } finally {
+    isStarting = false;
   }
-
-  document.getElementById("result").textContent = "";
-  document.getElementById("start-screen").classList.add("hidden");
-  document.getElementById("quiz-container").classList.remove("hidden");
-  document.getElementById("submit-section").classList.remove("hidden");
-
-  renderQuiz();
-  startTimer();
 }
 
 function renderQuiz() {
@@ -104,35 +110,27 @@ function renderQuiz() {
   });
 }
 
+function updateTimerDisplay() {
+  const remaining = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000));
+  timeLeft = remaining;
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+  document.getElementById("timer").textContent =
+    `⏱️ Temps restant : ${minutes}:${String(seconds).padStart(2, "0")}`;
+  return remaining;
+}
+
 function startTimer() {
-  const timerDisplay = document.getElementById("timer");
-
-  function updateDisplay() {
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
-    timerDisplay.textContent =
-      `⏱️ Temps restant : ${minutes}:${String(seconds).padStart(2, "0")}`;
-  }
-
-  updateDisplay();
   clearInterval(timerInterval);
+  deadlineAt = Date.now() + totalDurationSeconds * 1000;
+  updateTimerDisplay();
+
   timerInterval = setInterval(() => {
-    if (timeLeft <= 0) {
-      timeLeft = 0;
-      updateDisplay();
-      clearInterval(timerInterval);
-      submitQuiz();
-      return;
-    }
-
-    timeLeft -= 1;
-    updateDisplay();
-
-    if (timeLeft === 0) {
+    if (updateTimerDisplay() <= 0) {
       clearInterval(timerInterval);
       submitQuiz();
     }
-  }, 1000);
+  }, 250);
 }
 
 function displayCorrection(correctAnswers) {
@@ -157,26 +155,37 @@ function displayCorrection(correctAnswers) {
 }
 
 async function submitQuiz() {
-  if (isSubmitting || hasSubmitted || questions.length !== 40) return;
+  if (isSubmitting || hasSubmitted || questions.length !== 40 || !attemptId) return;
 
   isSubmitting = true;
   clearInterval(timerInterval);
+  updateTimerDisplay();
 
   const submitButton = document.querySelector("#submit-section button");
-  submitButton.disabled = true;
+  if (submitButton) submitButton.disabled = true;
 
-  userAnswers = questions.map((question, index) => {
-    const selected = document.querySelector(`input[name="q${index}"]:checked`);
-    return selected ? Number.parseInt(selected.value, 10) : null;
+  // Capture et verrouille les réponses dès la première tentative.
+  if (userAnswers.length !== 40) {
+    userAnswers = questions.map((question, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      return selected ? Number.parseInt(selected.value, 10) : null;
+    });
+  }
+  document.querySelectorAll("#quiz-container input").forEach((input) => {
+    input.disabled = true;
   });
 
-  const elapsedSeconds = Math.max(0, totalDurationSeconds - timeLeft);
+  const elapsedSeconds = Math.min(
+    totalDurationSeconds,
+    Math.max(0, totalDurationSeconds - timeLeft)
+  );
 
   try {
     const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        attemptId,
         username,
         answers: userAnswers,
         module: quizFile,
@@ -191,7 +200,10 @@ async function submitQuiz() {
 
     if (
       !Array.isArray(data.correctAnswers) ||
-      data.correctAnswers.length !== questions.length
+      data.correctAnswers.length !== questions.length ||
+      !Number.isFinite(data.score) ||
+      data.score < 0 ||
+      data.score > 20
     ) {
       throw new Error("La correction reçue du serveur est invalide.");
     }
@@ -203,8 +215,8 @@ async function submitQuiz() {
     document.getElementById("submit-section").classList.add("hidden");
   } catch (error) {
     document.getElementById("result").textContent =
-      error.message || "Impossible d'enregistrer le résultat.";
-    submitButton.disabled = false;
+      `${error.message || "Impossible d'enregistrer le résultat."} Vous pouvez réessayer sans créer un nouveau résultat.`;
+    if (submitButton) submitButton.disabled = false;
   } finally {
     isSubmitting = false;
   }

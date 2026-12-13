@@ -2,14 +2,10 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const Result = require("./models/Result");
+const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
 
 const app = express();
 const ALLOWED_ORIGIN = "https://241graphik.github.io";
-const ALLOWED_MODULES = [
-  "questions_module1.json",
-  "questions_module2.json",
-  "questions_module3.json"
-];
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -47,29 +43,33 @@ function loadAnswerKeys() {
   }
 }
 
+function sameAttempt(result, submission) {
+  return result.username === submission.username.trim() &&
+    result.module === submission.module &&
+    result.duration === submission.duration &&
+    JSON.stringify(result.answers) === JSON.stringify(submission.answers);
+}
+
+function resultPayload(result, correctAnswers, message) {
+  return {
+    message,
+    score: result.score,
+    maxScore: 20,
+    correctAnswers,
+    resultId: result._id
+  };
+}
+
 app.get("/", (req, res) => {
   res.type("text/plain").send("Backend QCM opérationnel.");
 });
 
 app.post("/api/results", async (req, res) => {
   try {
-    const { username, answers, module: moduleName, duration } = req.body || {};
+    const submission = req.body || {};
+    const { username, answers, module: moduleName, duration, attemptId } = submission;
 
-    if (
-      typeof username !== "string" ||
-      username.trim().length < 1 ||
-      username.trim().length > 40 ||
-      !ALLOWED_MODULES.includes(moduleName) ||
-      !Array.isArray(answers) ||
-      answers.length !== 40 ||
-      !answers.every((answer) =>
-        answer === null ||
-        (Number.isInteger(answer) && answer >= 0 && answer <= 3)
-      ) ||
-      !Number.isInteger(duration) ||
-      duration < 0 ||
-      duration > 3600
-    ) {
+    if (!validateSubmission({ ...submission, module: moduleName })) {
       return res.status(400).json({ error: "Données invalides." });
     }
 
@@ -80,27 +80,47 @@ app.post("/api/results", async (req, res) => {
       });
     }
 
-    const correctAnswers = answerKeys[moduleName];
-    const correctCount = answers.reduce((total, answer, index) =>
-      total + (answer === correctAnswers[index] ? 1 : 0), 0
+    const existing = await Result.findOne({ attemptId });
+    if (existing) {
+      if (!sameAttempt(existing, { username, answers, module: moduleName, duration })) {
+        return res.status(409).json({
+          error: "Cet identifiant de tentative est déjà associé à une autre soumission."
+        });
+      }
+      return res.status(200).json(
+        resultPayload(existing, answerKeys[moduleName], "Résultat déjà enregistré.")
+      );
+    }
+
+    const { score } = calculateScore(answers, answerKeys[moduleName]);
+    let result;
+
+    try {
+      result = await Result.create({
+        attemptId,
+        username: username.trim(),
+        answers,
+        score,
+        module: moduleName,
+        duration
+      });
+    } catch (error) {
+      // Une deuxième requête simultanée avec le même identifiant ne crée pas un doublon.
+      if (error && error.code === 11000) {
+        result = await Result.findOne({ attemptId });
+        if (result && sameAttempt(result, { username, answers, module: moduleName, duration })) {
+          return res.status(200).json(
+            resultPayload(result, answerKeys[moduleName], "Résultat déjà enregistré.")
+          );
+        }
+        return res.status(409).json({ error: "Cette tentative a déjà été enregistrée." });
+      }
+      throw error;
+    }
+
+    return res.status(201).json(
+      resultPayload(result, answerKeys[moduleName], "Résultat enregistré.")
     );
-    const score = correctCount * 0.5;
-
-    const result = await Result.create({
-      username: username.trim(),
-      answers,
-      score,
-      module: moduleName,
-      duration
-    });
-
-    return res.status(201).json({
-      message: "Résultat enregistré.",
-      score,
-      maxScore: 20,
-      correctAnswers,
-      resultId: result._id
-    });
   } catch {
     return res.status(500).json({
       error: "Une erreur interne est survenue. Réessayez plus tard."

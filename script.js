@@ -7,6 +7,7 @@ let totalDurationSeconds = 0;
 let deadlineAt = 0;
 let quizFile = "";
 let attemptId = "";
+let submittedDuration = null;
 let isStarting = false;
 let isSubmitting = false;
 let hasSubmitted = false;
@@ -38,6 +39,7 @@ async function startQuiz() {
     timeLeft = totalDurationSeconds;
     deadlineAt = 0;
     attemptId = crypto.randomUUID();
+    submittedDuration = null;
     hasSubmitted = false;
     isSubmitting = false;
     userAnswers = [];
@@ -170,15 +172,16 @@ async function submitQuiz() {
       const selected = document.querySelector(`input[name="q${index}"]:checked`);
       return selected ? Number.parseInt(selected.value, 10) : null;
     });
+    submittedDuration = Math.min(
+      totalDurationSeconds,
+      Math.max(0, totalDurationSeconds - timeLeft)
+    );
   }
   document.querySelectorAll("#quiz-container input").forEach((input) => {
     input.disabled = true;
   });
 
-  const elapsedSeconds = Math.min(
-    totalDurationSeconds,
-    Math.max(0, totalDurationSeconds - timeLeft)
-  );
+  const elapsedSeconds = submittedDuration;
 
   try {
     const response = await fetch(API_URL, {

@@ -1,168 +1,211 @@
 let questions = [];
 let userAnswers = [];
 let username = "";
-let timerInterval;
-let timeLeft = 0; // sera défini selon le choix utilisateur
-let quizFile = ""; // 🔹 module choisi
+let timerInterval = null;
+let timeLeft = 0;
+let totalDurationSeconds = 0;
+let quizFile = "";
+let isSubmitting = false;
+let hasSubmitted = false;
 
-// 🚀 Démarrage du quiz
+const API_URL = "https://qcm-app.onrender.com/api/results";
+
 async function startQuiz() {
-  username = document.getElementById("username").value;
-  if (!username) {
-    alert("Veuillez entrer votre nom !");
+  if (isSubmitting) return;
+
+  username = document.getElementById("username").value.trim();
+  if (!username || username.length > 40) {
+    alert("Veuillez saisir un nom de 1 à 40 caractères.");
     return;
   }
 
-  // ⏱️ Récupérer la durée choisie
-  const duration = parseInt(document.getElementById("quiz-duration").value);
-  if (!duration || duration <= 0) {
-    alert("Veuillez entrer une durée valide !");
+  const durationMinutes = Number.parseInt(
+    document.getElementById("quiz-duration").value,
+    10
+  );
+  if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 60) {
+    alert("Choisissez une durée comprise entre 1 et 60 minutes.");
     return;
   }
-  timeLeft = duration * 60; // convertir en secondes
 
-  // 📂 Récupérer le module choisi
   quizFile = document.getElementById("quiz-select").value;
+  totalDurationSeconds = durationMinutes * 60;
+  timeLeft = totalDurationSeconds;
+  hasSubmitted = false;
+  isSubmitting = false;
+  userAnswers = [];
 
-  // 🔹 Mettre à jour le titre <h1> avec le module choisi
-  const quizTitle = document.querySelector("h1");
-  switch (quizFile) {
-    case "questions_module1.json":
-      quizTitle.textContent = "QCM - Composantes de l'UC";
-      break;
-    case "questions_module2.json":
-      quizTitle.textContent = "QCM - Internet et ses services";
-      break;
-    case "questions_module3.json":
-      quizTitle.textContent = "QCM - Architecture logicielle";
-      break;
-    default:
-      quizTitle.textContent = "QCM - Choisissez votre module";
-  }
+  const titles = {
+    "questions_module1.json": "QCM - Composantes de l'UC",
+    "questions_module2.json": "QCM - Internet et ses services",
+    "questions_module3.json": "QCM - Architecture logicielle"
+  };
+
+  document.querySelector("h1").textContent =
+    titles[quizFile] || "QCM - Choisissez votre module";
 
   try {
-    const res = await fetch(quizFile);
-    questions = await res.json();
-  } catch (err) {
-    alert("Impossible de charger " + quizFile + " !");
+    const response = await fetch(quizFile);
+    if (!response.ok) throw new Error("Chargement impossible");
+    const loadedQuestions = await response.json();
+
+    if (
+      !Array.isArray(loadedQuestions) ||
+      loadedQuestions.length !== 40 ||
+      !loadedQuestions.every((question) =>
+        typeof question.question === "string" &&
+        Array.isArray(question.options) &&
+        question.options.length === 4 &&
+        question.options.every((option) => typeof option === "string")
+      )
+    ) {
+      throw new Error("Format des questions invalide");
+    }
+
+    questions = loadedQuestions;
+  } catch {
+    alert("Impossible de charger correctement le module sélectionné.");
     return;
   }
 
+  document.getElementById("result").textContent = "";
   document.getElementById("start-screen").classList.add("hidden");
   document.getElementById("quiz-container").classList.remove("hidden");
   document.getElementById("submit-section").classList.remove("hidden");
 
   renderQuiz();
-  startTimer(); // ⏱️ Lancer le timer
+  startTimer();
 }
 
-// 🎨 Affichage des questions
 function renderQuiz() {
   const container = document.getElementById("quiz-container");
-  container.innerHTML = "";
+  container.replaceChildren();
 
-  questions.forEach((q, i) => {
-    let html = `<div>
-      <p>${i + 1}. ${q.question}</p>`;
-    q.options.forEach((opt, j) => {
-      html += `<label>
-        <input type="radio" name="q${i}" value="${j}">
-        ${opt}
-      </label><br>`;
+  questions.forEach((question, questionIndex) => {
+    const questionBlock = document.createElement("section");
+    const title = document.createElement("p");
+    title.textContent = `${questionIndex + 1}. ${question.question}`;
+    questionBlock.appendChild(title);
+
+    question.options.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q${questionIndex}`;
+      input.value = String(optionIndex);
+
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(` ${option}`));
+      questionBlock.appendChild(label);
+      questionBlock.appendChild(document.createElement("br"));
     });
-    html += "</div>";
-    container.innerHTML += html;
+
+    container.appendChild(questionBlock);
   });
 }
 
-// ⏱️ Timer
 function startTimer() {
   const timerDisplay = document.getElementById("timer");
 
-  timerInterval = setInterval(() => {
-    let minutes = Math.floor(timeLeft / 60);
-    let seconds = timeLeft % 60;
-    timerDisplay.innerText = `⏱️ Temps restant : ${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+  function updateDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerDisplay.textContent =
+      `⏱️ Temps restant : ${minutes}:${String(seconds).padStart(2, "0")}`;
+  }
 
+  updateDisplay();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
     if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateDisplay();
       clearInterval(timerInterval);
-      alert("⏳ Temps écoulé ! Le quiz est soumis automatiquement.");
-      submitQuiz(); // ✅ Soumettre automatiquement
+      submitQuiz();
+      return;
     }
 
-    timeLeft--;
+    timeLeft -= 1;
+    updateDisplay();
+
+    if (timeLeft === 0) {
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
   }, 1000);
 }
 
-// ✅ Soumission du quiz avec correction
-async function submitQuiz() {
-  clearInterval(timerInterval); // ✅ Arrêter le timer si l’utilisateur soumet avant la fin
-
-  let score = 0;
-  userAnswers = [];
-
+function displayCorrection(correctAnswers) {
   const container = document.getElementById("quiz-container");
 
-  questions.forEach((q, i) => {
-    const selected = document.querySelector(`input[name="q${i}"]:checked`);
-    let userAnswerIndex = null;
+  questions.forEach((question, questionIndex) => {
+    const selected = userAnswers[questionIndex];
+    const questionBlock = container.children[questionIndex];
 
-    if (selected) {
-      userAnswerIndex = parseInt(selected.value);
-      userAnswers.push(userAnswerIndex);
-      if (userAnswerIndex === q.answer) {
-        score += 0.5; // demi-point par bonne réponse
-      }
-    } else {
-      userAnswers.push(null);
-    }
+    questionBlock.querySelectorAll("input").forEach((input, optionIndex) => {
+      input.disabled = true;
+      const label = input.parentElement;
 
-    // ✅ Correction affichée directement
-    const questionDiv = container.children[i];
-    const options = questionDiv.querySelectorAll("input");
-
-    options.forEach((opt, j) => {
-      if (j === q.answer) {
-        // bonne réponse en vert
-        opt.parentElement.style.color = "green";
-        opt.parentElement.style.fontWeight = "bold";
-      }
-      if (userAnswerIndex === j && userAnswerIndex !== q.answer) {
-        // mauvaise réponse en rouge
-        opt.parentElement.style.color = "red";
+      if (optionIndex === correctAnswers[questionIndex]) {
+        label.style.color = "green";
+        label.style.fontWeight = "bold";
+      } else if (selected === optionIndex) {
+        label.style.color = "red";
       }
     });
   });
+}
 
-  // Affichage du score
-  document.getElementById("result").innerText =
-    `${username}, votre score est : ${score}/${questions.length / 2}`;
+async function submitQuiz() {
+  if (isSubmitting || hasSubmitted || questions.length !== 40) return;
 
-  // 📤 Envoi vers backend Render
+  isSubmitting = true;
+  clearInterval(timerInterval);
+
+  const submitButton = document.querySelector("#submit-section button");
+  submitButton.disabled = true;
+
+  userAnswers = questions.map((question, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    return selected ? Number.parseInt(selected.value, 10) : null;
+  });
+
+  const elapsedSeconds = Math.max(0, totalDurationSeconds - timeLeft);
+
   try {
-    console.log("📤 Envoi :", { username, answers: userAnswers, score, module: quizFile, duration: timeLeft });
-
-    const response = await fetch("https://qcm-app.onrender.com/api/results", {
+    const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        username, 
-        answers: userAnswers, 
-        score, 
-        module: quizFile,   // 🔹 module choisi
-        duration: timeLeft  // 🔹 durée restante en secondes
+      body: JSON.stringify({
+        username,
+        answers: userAnswers,
+        module: quizFile,
+        duration: elapsedSeconds
       })
     });
 
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error("Erreur lors de l'enregistrement du score !");
+      throw new Error(data.error || "L'enregistrement du résultat a échoué.");
     }
 
-    const data = await response.json();
-    console.log("✅ Réponse serveur :", data);
-    alert("Score enregistré avec succès !");
-  } catch (err) {
-    console.error("❌ Erreur fetch :", err);
-    alert("Impossible d'enregistrer le score sur le serveur !");
+    if (
+      !Array.isArray(data.correctAnswers) ||
+      data.correctAnswers.length !== questions.length
+    ) {
+      throw new Error("La correction reçue du serveur est invalide.");
+    }
+
+    hasSubmitted = true;
+    displayCorrection(data.correctAnswers);
+    document.getElementById("result").textContent =
+      `${username}, votre score est : ${data.score}/${data.maxScore}.`;
+    document.getElementById("submit-section").classList.add("hidden");
+  } catch (error) {
+    document.getElementById("result").textContent =
+      error.message || "Impossible d'enregistrer le résultat.";
+    submitButton.disabled = false;
+  } finally {
+    isSubmitting = false;
   }
 }

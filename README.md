@@ -56,11 +56,14 @@ Si `ANSWER_KEYS_JSON` est absent ou invalide, le backend refuse la correction av
 
 ## Installation locale
 
-Depuis le dossier `server` :
+Depuis le dossier `server` (Node.js 18 ou supérieur) :
 
 ```bash
 npm install
+npm test
 ```
+
+Les tests automatisés couvrent la validation des soumissions et le calcul du score. Ils n'ont pas besoin d'une connexion à MongoDB.
 
 Configurer `MONGO_URI` et `ANSWER_KEYS_JSON`, puis démarrer :
 
@@ -74,7 +77,7 @@ Le frontend peut être servi avec un serveur HTTP statique local. L'origine CORS
 
 ### `POST /api/results`
 
-Le navigateur envoie le nom, le module, les réponses choisies et le temps écoulé. Le client ne transmet plus de score : le backend le calcule à partir des clés stockées dans ses variables d'environnement.
+Le navigateur envoie un identifiant UUID de tentative (`attemptId`), le nom, le module, les réponses choisies et le temps écoulé. Le client ne transmet plus de score : le backend le calcule à partir des clés stockées dans ses variables d'environnement. Le même `attemptId` est réutilisé en cas de nouvelle tentative réseau : une soumission déjà enregistrée est renvoyée au lieu de créer un doublon. Les réponses et la durée sont figées dès la première tentative d'envoi.
 
 ### Consultation des résultats
 

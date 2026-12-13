@@ -1,62 +1,125 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-
-// Import du modèle Result
 const Result = require("./models/Result");
 
 const app = express();
-app.use(express.json());
+const ALLOWED_ORIGIN = "https://241graphik.github.io";
+const ALLOWED_MODULES = [
+  "questions_module1.json",
+  "questions_module2.json",
+  "questions_module3.json"
+];
 
-// ✅ Autoriser uniquement ton GitHub Pages
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("X-Frame-Options", "DENY");
+  next();
+});
 app.use(cors({
-  origin: "https://241graphik.github.io"
+  origin: ALLOWED_ORIGIN,
+  methods: ["POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"]
 }));
+app.use(express.json({ limit: "10kb" }));
 
-// Connexion MongoDB Atlas
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
-  .then(() => console.log("✅ Connecté à MongoDB Atlas"))
-  .catch(err => console.error("❌ Erreur MongoDB:", err));
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("Connecté à MongoDB Atlas"))
+  .catch(() => console.error("Erreur de connexion à MongoDB Atlas"));
 
-// Route racine
+function loadAnswerKeys() {
+  if (!process.env.ANSWER_KEYS_JSON) return null;
+
+  try {
+    const keys = JSON.parse(process.env.ANSWER_KEYS_JSON);
+    const valid = ALLOWED_MODULES.every((moduleName) =>
+      Array.isArray(keys[moduleName]) &&
+      keys[moduleName].length === 40 &&
+      keys[moduleName].every((answer) =>
+        Number.isInteger(answer) && answer >= 0 && answer <= 3
+      )
+    );
+    return valid ? keys : null;
+  } catch {
+    return null;
+  }
+}
+
 app.get("/", (req, res) => {
-  res.send("✅ Backend QCM opérationnel !");
+  res.type("text/plain").send("Backend QCM opérationnel.");
 });
 
-// Route POST : enregistrement d’un score
 app.post("/api/results", async (req, res) => {
   try {
-    console.log("📩 Requête reçue :", req.body); // log pour debug
-    const { username, answers, score, module, duration } = req.body;
+    const { username, answers, module: moduleName, duration } = req.body || {};
 
-    if (!username || score === undefined || !module || !duration) {
-      return res.status(400).json({ error: "Données invalides" });
+    if (
+      typeof username !== "string" ||
+      username.trim().length < 1 ||
+      username.trim().length > 40 ||
+      !ALLOWED_MODULES.includes(moduleName) ||
+      !Array.isArray(answers) ||
+      answers.length !== 40 ||
+      !answers.every((answer) =>
+        answer === null ||
+        (Number.isInteger(answer) && answer >= 0 && answer <= 3)
+      ) ||
+      !Number.isInteger(duration) ||
+      duration < 0 ||
+      duration > 3600
+    ) {
+      return res.status(400).json({ error: "Données invalides." });
     }
 
-    const result = new Result({ username, answers, score, module, duration });
-    await result.save();
+    const answerKeys = loadAnswerKeys();
+    if (!answerKeys) {
+      return res.status(503).json({
+        error: "Le service de correction n'est pas encore configuré."
+      });
+    }
 
-    console.log("✅ Résultat enregistré :", result);
-    res.status(201).json({ message: "Résultat enregistré !", result });
-  } catch (err) {
-    console.error("❌ Erreur sauvegarde:", err);
-    res.status(500).json({ error: err.message });
+    const correctAnswers = answerKeys[moduleName];
+    const correctCount = answers.reduce((total, answer, index) =>
+      total + (answer === correctAnswers[index] ? 1 : 0), 0
+    );
+    const score = correctCount * 0.5;
+
+    const result = await Result.create({
+      username: username.trim(),
+      answers,
+      score,
+      module: moduleName,
+      duration
+    });
+
+    return res.status(201).json({
+      message: "Résultat enregistré.",
+      score,
+      maxScore: 20,
+      correctAnswers,
+      resultId: result._id
+    });
+  } catch {
+    return res.status(500).json({
+      error: "Une erreur interne est survenue. Réessayez plus tard."
+    });
   }
 });
 
-// Route GET : récupération des scores
-app.get("/api/results", async (req, res) => {
-  try {
-    const results = await Result.find().sort({ createdAt: -1 });
-    res.json(results);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+// Aucun endpoint public de consultation des résultats.
+// La consultation sera ajoutée avec une authentification administrateur.
+
+app.use((err, req, res, next) => {
+  if (err && err.type === "entity.too.large") {
+    return res.status(413).json({ error: "Requête trop volumineuse." });
   }
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({ error: "Format JSON invalide." });
+  }
+  return res.status(500).json({ error: "Une erreur interne est survenue." });
 });
 
-// Démarrage serveur
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`🚀 Serveur en écoute sur port ${PORT}`));
+app.listen(PORT, () => console.log(`Serveur en écoute sur le port ${PORT}`));

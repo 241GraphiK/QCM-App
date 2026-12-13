@@ -1,72 +1,89 @@
-QCM AppUne application web interactive de questionnaire à choix multiples (QCM) conçue pour tester les connaissances des utilisateurs avec un système de notation automatisé et une interface moderne.
+# QCM App
 
-🚀 Fonctionnalités
+Application web de questionnaires à choix multiples avec un frontend statique et un backend Node.js / Express connecté à MongoDB.
 
-Interface responsive en HTML/CSS avec design moderne via Tailwind
+## Fonctionnalités
 
-Questions dynamiques chargées depuis un fichier JSON
+- Trois modules de 40 questions chacun.
+- Durée du quiz réglable de 1 à 60 minutes.
+- Correction et calcul du score par le serveur.
+- Enregistrement des résultats dans MongoDB.
+- Les résultats ne sont pas consultables publiquement. Une future interface d'administration devra être protégée par authentification.
 
-Système de score automatique avec feedback visuel
+## Technologies
 
-Backend Node.js avec Express pour la gestion des résultats
+- Frontend : HTML, CSS et JavaScript.
+- Backend : Node.js, Express et Mongoose.
+- Base de données : MongoDB.
 
-Connexion à MongoDB pour stocker les scores
+## Structure actuelle
 
-Déploiement prévu sur GitHub Pages et MongoDB Atlas
+```text
+QCM-App/
+├── index.html
+├── style.css
+├── script.js
+├── questions_module1.json
+├── questions_module2.json
+├── questions_module3.json
+└── server/
+    ├── app.js
+    ├── models/
+    │   └── Result.js
+    └── package.json
+```
 
-🛠️ Technologies utilisées
+## Configuration du backend
 
-Frontend
+Dans l'environnement du service backend (par exemple Render), définir les variables suivantes :
 
-Backend
+- `MONGO_URI` : URI de connexion MongoDB.
+- `ANSWER_KEYS_JSON` : objet JSON contenant les 40 indices de bonnes réponses de chaque module.
 
-Base de données
+Le format attendu pour `ANSWER_KEYS_JSON` est :
 
-HTML / CSS
+```json
+{
+  "questions_module1.json": [0, 1, 2],
+  "questions_module2.json": [0, 1, 2],
+  "questions_module3.json": [0, 1, 2]
+}
+```
 
-Node.js
+L'exemple ci-dessus illustre uniquement la structure. Chaque tableau réel doit contenir exactement 40 entiers compris entre 0 et 3. Les valeurs doivent être configurées dans les variables d'environnement du serveur, jamais dans les fichiers publics du frontend ou dans le dépôt public.
 
-MongoDB
+Si `ANSWER_KEYS_JSON` est absent ou invalide, le backend refuse la correction avec une réponse de service indisponible (503). Cela évite d'accepter des scores non vérifiés.
 
-JavaScript
+## Installation locale
 
-Express.js
+Depuis le dossier `server` :
 
-Mongoose
+```bash
+npm install
+```
 
-Tailwind CSS
+Configurer `MONGO_URI` et `ANSWER_KEYS_JSON`, puis démarrer :
 
+```bash
+npm start
+```
 
+Le frontend peut être servi avec un serveur HTTP statique local. L'origine CORS autorisée par défaut est l'adresse GitHub Pages du projet.
 
+## API
 
+### `POST /api/results`
 
-📦 Structure du projetQCM app/
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   ├── script.js
-│   └── questions.json
-├── server/
-│   ├── app.js
-│   ├── models/
-│   ├── routes/
-│   └── package.json
-└── .gitignore
+Le navigateur envoie le nom, le module, les réponses choisies et le temps écoulé. Le client ne transmet plus de score : le backend le calcule à partir des clés stockées dans ses variables d'environnement.
 
-⚙️ Installation1. Cloner le dépôtgit clone https://github.com/241Graphik/QCM-App.git
-cd QCM-App2. Installer les dépendances backendcd server
-npm install3. Lancer le serveurnode app.js4. Ouvrir le frontendOuvrir frontend/index.html dans votre navigateur.
+### Consultation des résultats
 
-📊 Exemple d’utilisation
+Aucune route publique de lecture des résultats n'est exposée. Une consultation devra être ajoutée ultérieurement derrière une authentification administrateur.
 
-L’utilisateur répond à 40 questions
+## Limites de sécurité à connaître
 
-Le score est calculé automatiquement
+Le dépôt contient un historique Git antérieur dans lequel les indices de réponses étaient présents dans les fichiers JSON. Retirer les indices des fichiers actuels ne les efface pas des anciens commits. Cette modification protège les fichiers servis au navigateur à partir de cette version, mais ne rend pas secrètes les anciennes réponses déjà publiées dans l'historique. Pour un examen à enjeu, il faudra renouveler les questions ou les clés et garder les nouvelles clés hors du dépôt public.
 
-Les résultats sont envoyés au backend et stockés dans MongoDB
+## Auteur
 
- AuteurJoseph EKANGA.E — passionné de développement web, structuré, méthodique et motivé à créer des outils éducatifs autres modernes et utilitaires.
-
- ContactPour toute suggestion ou collaboration : GitHub @241GraphikEmail: Josephekangaedzeghe@gmail.com
-
- ObjectifCréer une plateforme distribuable, éducative et évolutive pour tester les connaissances avec rigueur et clarté.
+Joseph EKANGA.E — GitHub : [@241GraphiK](https://github.com/241GraphiK)

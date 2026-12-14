@@ -192,11 +192,13 @@ async function submitQuiz() {
       const selected = document.querySelector(`input[name="q${index}"]:checked`);
       return selected ? Number.parseInt(selected.value, 10) : null;
     });
-    submittedDuration = Math.min(
-      totalDurationSeconds,
-      Math.max(0, totalDurationSeconds - timeLeft)
-    );
   }
+
+  // Capturer la durée dans tous les cas, même si les réponses ont déjà été collectées.
+  submittedDuration = Math.min(
+    totalDurationSeconds,
+    Math.max(0, totalDurationSeconds - timeLeft)
+  );
   document.querySelectorAll("#quiz-container input").forEach((input) => {
     input.disabled = true;
   });
@@ -204,22 +206,54 @@ async function submitQuiz() {
   const elapsedSeconds = submittedDuration;
 
   try {
-    const response = await fetch(API_URL, {
+    const submission = {
+      attemptId,
+      username,
+      answers: userAnswers,
+      module: quizFile,
+      duration: elapsedSeconds
+    };
+
+    const sendSubmission = () => fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "X-Quiz-Session": quizSessionToken
       },
-      body: JSON.stringify({
-        attemptId,
-        username,
-        answers: userAnswers,
-        module: quizFile,
-        duration: elapsedSeconds
-      })
+      body: JSON.stringify(submission)
     });
 
-    const data = await response.json().catch(() => ({}));
+    let response = await sendSubmission();
+    let data = await response.json().catch(() => ({}));
+
+    // Un jeton expiré ou devenu obsolète ne doit pas bloquer le candidat :
+    // créer une nouvelle session serveur, conserver les réponses, puis retenter une seule fois.
+    if (response.status === 401) {
+      const sessionResponse = await fetch(SESSION_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username,
+          module: quizFile,
+          durationMinutes: totalDurationSeconds / 60
+        })
+      });
+      const sessionData = await sessionResponse.json().catch(() => ({}));
+
+      if (!sessionResponse.ok ||
+          typeof sessionData.token !== "string" ||
+          typeof sessionData.attemptId !== "string") {
+        throw new Error(sessionData.error || "Impossible de renouveler la session sécurisée.");
+      }
+
+      attemptId = sessionData.attemptId;
+      quizSessionToken = sessionData.token;
+      submission.attemptId = attemptId;
+
+      response = await sendSubmission();
+      data = await response.json().catch(() => ({}));
+    }
+
     if (!response.ok) {
       throw new Error(data.error || "L'enregistrement du résultat a échoué.");
     }

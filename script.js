@@ -12,7 +12,7 @@ let isStarting = false;
 let isSubmitting = false;
 let hasSubmitted = false;
 
-const API_URL = "https://qcm-app.onrender.com/api/results";
+const API_URL = "https://qcm-app-staging.onrender.com/api/results";
 
 async function startQuiz() {
   if (isStarting || isSubmitting) return;

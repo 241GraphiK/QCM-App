@@ -22,8 +22,16 @@ app.use(cors({
 app.use(express.json({ limit: "10kb" }));
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("Connecté à MongoDB Atlas"))
-  .catch(() => console.error("Erreur de connexion à MongoDB Atlas"));
+  .then(() => {
+    console.log("Connecté à MongoDB Atlas");
+  })
+  .catch((error) => {
+    console.error("Erreur MongoDB :", {
+      name: error.name,
+      code: error.code,
+      message: error.message
+    });
+  });
 
 function loadAnswerKeys() {
   if (!process.env.ANSWER_KEYS_JSON) return null;

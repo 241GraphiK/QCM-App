@@ -7,12 +7,15 @@ let totalDurationSeconds = 0;
 let deadlineAt = 0;
 let quizFile = "";
 let attemptId = "";
+let quizSessionToken = "";
 let submittedDuration = null;
 let isStarting = false;
 let isSubmitting = false;
 let hasSubmitted = false;
 
-const API_URL = "https://qcm-app-staging.onrender.com/api/results";
+const API_BASE_URL = "https://qcm-app-staging.onrender.com";
+const API_URL = `${API_BASE_URL}/api/results`;
+const SESSION_API_URL = `${API_BASE_URL}/api/quiz-sessions`;
 
 async function startQuiz() {
   if (isStarting || isSubmitting) return;
@@ -38,7 +41,8 @@ async function startQuiz() {
     totalDurationSeconds = durationMinutes * 60;
     timeLeft = totalDurationSeconds;
     deadlineAt = 0;
-    attemptId = crypto.randomUUID();
+    attemptId = "";
+    quizSessionToken = "";
     submittedDuration = null;
     hasSubmitted = false;
     isSubmitting = false;
@@ -70,6 +74,23 @@ async function startQuiz() {
       throw new Error("Format des questions invalide");
     }
 
+    const sessionResponse = await fetch(SESSION_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username,
+        module: quizFile,
+        durationMinutes
+      })
+    });
+    const sessionData = await sessionResponse.json().catch(() => ({}));
+    if (!sessionResponse.ok || typeof sessionData.token !== "string" ||
+        typeof sessionData.attemptId !== "string") {
+      throw new Error(sessionData.error || "Impossible de démarrer une session sécurisée.");
+    }
+
+    attemptId = sessionData.attemptId;
+    quizSessionToken = sessionData.token;
     questions = loadedQuestions;
     document.getElementById("result").textContent = "";
     document.getElementById("start-screen").classList.add("hidden");
@@ -78,8 +99,8 @@ async function startQuiz() {
 
     renderQuiz();
     startTimer();
-  } catch {
-    alert("Impossible de charger correctement le module sélectionné.");
+  } catch (error) {
+    alert(error.message || "Impossible de charger correctement le module sélectionné.");
   } finally {
     isStarting = false;
   }
@@ -157,7 +178,7 @@ function displayCorrection(correctAnswers) {
 }
 
 async function submitQuiz() {
-  if (isSubmitting || hasSubmitted || questions.length !== 40 || !attemptId) return;
+  if (isSubmitting || hasSubmitted || questions.length !== 40 || !attemptId || !quizSessionToken) return;
 
   isSubmitting = true;
   clearInterval(timerInterval);
@@ -166,7 +187,6 @@ async function submitQuiz() {
   const submitButton = document.querySelector("#submit-section button");
   if (submitButton) submitButton.disabled = true;
 
-  // Capture et verrouille les réponses dès la première tentative.
   if (userAnswers.length !== 40) {
     userAnswers = questions.map((question, index) => {
       const selected = document.querySelector(`input[name="q${index}"]:checked`);
@@ -186,7 +206,10 @@ async function submitQuiz() {
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Quiz-Session": quizSessionToken
+      },
       body: JSON.stringify({
         attemptId,
         username,

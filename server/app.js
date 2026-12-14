@@ -1,14 +1,22 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const { rateLimit } = require("express-rate-limit");
 const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
+const { createQuizSession, verifyQuizSession } = require("./lib/quiz-session");
 
 const app = express();
 const ALLOWED_ORIGINS = [
   "https://241graphik.github.io",
   "http://localhost:5500" // Accès local temporaire pour les tests frontend sur staging.
 ];
+
+// Configurer TRUST_PROXY_HOPS uniquement après avoir vérifié le nombre réel de proxys Render.
+const proxyHops = process.env.TRUST_PROXY_HOPS;
+if (proxyHops !== undefined && /^\d+$/.test(proxyHops)) {
+  app.set("trust proxy", Number(proxyHops));
+}
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -20,14 +28,27 @@ app.use((req, res, next) => {
 app.use(cors({
   origin: ALLOWED_ORIGINS,
   methods: ["POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type"]
+  allowedHeaders: ["Content-Type", "X-Quiz-Session"]
 }));
 app.use(express.json({ limit: "10kb" }));
 
+const sessionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Trop de démarrages de QCM. Réessayez dans quelques minutes." }
+});
+const submissionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 600,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Trop de soumissions. Réessayez dans quelques minutes." }
+});
+
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("Connecté à MongoDB Atlas");
-  })
+  .then(() => console.log("Connecté à MongoDB Atlas"))
   .catch((error) => {
     console.error("Erreur MongoDB :", {
       name: error.name,
@@ -75,13 +96,41 @@ app.get("/", (req, res) => {
   res.type("text/plain").send("Backend QCM opérationnel.");
 });
 
-app.post("/api/results", async (req, res) => {
+// Une session signée lie le candidat, le module et la durée à un attemptId créé côté serveur.
+app.post("/api/quiz-sessions", sessionLimiter, (req, res) => {
+  const secret = process.env.SESSION_TOKEN_SECRET;
+  if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32) {
+    return res.status(503).json({ error: "Le service de session n'est pas encore configuré." });
+  }
+  if (!loadAnswerKeys()) {
+    return res.status(503).json({ error: "Le service de correction n'est pas encore configuré." });
+  }
+
+  try {
+    const { username, module: moduleName, durationMinutes } = req.body || {};
+    const session = createQuizSession({ username, module: moduleName, durationMinutes }, secret);
+    return res.status(201).json(session);
+  } catch {
+    return res.status(400).json({ error: "Paramètres de démarrage invalides." });
+  }
+});
+
+app.post("/api/results", submissionLimiter, async (req, res) => {
   try {
     const submission = req.body || {};
     const { username, answers, module: moduleName, duration, attemptId } = submission;
 
     if (!validateSubmission({ ...submission, module: moduleName })) {
       return res.status(400).json({ error: "Données invalides." });
+    }
+
+    const claims = verifyQuizSession(
+      req.get("X-Quiz-Session"),
+      process.env.SESSION_TOKEN_SECRET,
+      { attemptId, username: username.trim(), module: moduleName, duration }
+    );
+    if (!claims) {
+      return res.status(401).json({ error: "Session de QCM invalide ou expirée. Redémarrez le QCM." });
     }
 
     const answerKeys = loadAnswerKeys();
@@ -116,7 +165,6 @@ app.post("/api/results", async (req, res) => {
         duration
       });
     } catch (error) {
-      // Une deuxième requête simultanée avec le même identifiant ne crée pas un doublon.
       if (error && error.code === 11000) {
         result = await Result.findOne({ attemptId });
         if (result && sameAttempt(result, { username, answers, module: moduleName, duration })) {
@@ -132,15 +180,13 @@ app.post("/api/results", async (req, res) => {
     return res.status(201).json(
       resultPayload(result, answerKeys[moduleName], "Résultat enregistré.")
     );
-  } catch {
+  } catch (error) {
+    console.error("Erreur lors de l'enregistrement du résultat :", error.name || "Erreur");
     return res.status(500).json({
       error: "Une erreur interne est survenue. Réessayez plus tard."
     });
   }
 });
-
-// Aucun endpoint public de consultation des résultats.
-// La consultation sera ajoutée avec une authentification administrateur.
 
 app.use((err, req, res, next) => {
   if (err && err.type === "entity.too.large") {

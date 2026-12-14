@@ -5,7 +5,10 @@ const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
 
 const app = express();
-const ALLOWED_ORIGIN = "https://241graphik.github.io";
+const ALLOWED_ORIGINS = [
+  "https://241graphik.github.io",
+  "http://localhost:5500" // Accès local temporaire pour les tests frontend sur staging.
+];
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -15,7 +18,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cors({
-  origin: ALLOWED_ORIGIN,
+  origin: ALLOWED_ORIGINS,
   methods: ["POST", "OPTIONS"],
   allowedHeaders: ["Content-Type"]
 }));

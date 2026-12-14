@@ -47,15 +47,25 @@ const submissionLimiter = rateLimit({
   message: { error: "Trop de soumissions. Réessayez dans quelques minutes." }
 });
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("Connecté à MongoDB Atlas"))
-  .catch((error) => {
-    console.error("Erreur MongoDB :", {
-      name: error.name,
-      code: error.code,
-      message: error.message
+// Ne pas accepter de requêtes tant que MongoDB n'est pas disponible.
+async function startServer() {
+  try {
+    if (typeof process.env.MONGO_URI !== "string" || !process.env.MONGO_URI.trim()) {
+      throw new Error("MONGO_URI manquant.");
+    }
+
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("Connecté à MongoDB Atlas");
+
+    app.listen(PORT, () => console.log(`Serveur en écoute sur le port ${PORT}`));
+  } catch (error) {
+    console.error("Démarrage impossible : connexion MongoDB indisponible.", {
+      name: error.name || "Erreur",
+      code: error.code || "N/A"
     });
-  });
+    process.exit(1);
+  }
+}
 
 function loadAnswerKeys() {
   if (!process.env.ANSWER_KEYS_JSON) return null;
@@ -199,4 +209,4 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Serveur en écoute sur le port ${PORT}`));
+startServer();

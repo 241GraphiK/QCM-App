@@ -1,7 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const { rateLimit } = require("express-rate-limit");
+const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
+const net = require("node:net");
 const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
 const { createQuizSession, verifyQuizSession } = require("./lib/quiz-session");
@@ -12,10 +13,17 @@ const ALLOWED_ORIGINS = [
   "http://localhost:5500" // Accès local temporaire pour les tests frontend sur staging.
 ];
 
-// Configurer TRUST_PROXY_HOPS uniquement après avoir vérifié le nombre réel de proxys Render.
-const proxyHops = process.env.TRUST_PROXY_HOPS;
-if (proxyHops !== undefined && /^\d+$/.test(proxyHops)) {
-  app.set("trust proxy", Number(proxyHops));
+// Render fait transiter les requêtes publiques par Cloudflare.
+// On utilise CF-Connecting-IP (adresse client normalisée par Cloudflare),
+// sans faire confiance à X-Forwarded-For ni activer trust proxy globalement.
+function rateLimitKey(req) {
+  const cfClientIp = req.get("CF-Connecting-IP");
+  if (typeof cfClientIp === "string" && net.isIP(cfClientIp.trim())) {
+    return ipKeyGenerator(cfClientIp.trim());
+  }
+  // Repli conservateur : req.ip (proxy Render), donc limitation partagée
+  // plutôt qu'une confiance accordée à un en-tête absent ou invalide.
+  return req.ip;
 }
 
 app.disable("x-powered-by");
@@ -37,14 +45,18 @@ const sessionLimiter = rateLimit({
   limit: 300,
   standardHeaders: "draft-7",
   legacyHeaders: false,
-  message: { error: "Trop de démarrages de QCM. Réessayez dans quelques minutes." }
+  message: { error: "Trop de démarrages de QCM. Réessayez dans quelques minutes." },
+  keyGenerator: rateLimitKey,
+  validate: { xForwardedForHeader: false }
 });
 const submissionLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 600,
   standardHeaders: "draft-7",
   legacyHeaders: false,
-  message: { error: "Trop de soumissions. Réessayez dans quelques minutes." }
+  message: { error: "Trop de soumissions. Réessayez dans quelques minutes." },
+  keyGenerator: rateLimitKey,
+  validate: { xForwardedForHeader: false }
 });
 
 // Ne pas accepter de requêtes tant que MongoDB n'est pas disponible.

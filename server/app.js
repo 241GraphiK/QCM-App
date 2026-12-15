@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
 const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
 const { createQuizSession, verifyQuizSession } = require("./lib/quiz-session");
@@ -11,14 +11,6 @@ const ALLOWED_ORIGINS = [
   "https://241graphik.github.io",
   "http://localhost:5500" // Accès local temporaire pour les tests frontend sur staging.
 ];
-
-// Ne pas faire confiance aux en-têtes IP fournis par le client.
-// Sans topologie de proxy vérifiée, req.ip reste l'adresse du pair réseau
-// vu par Node/Render. Elle peut être partagée entre plusieurs visiteurs,
-// mais ne peut pas être remplacée par X-Forwarded-For ou CF-Connecting-IP.
-function rateLimitKey(req) {
-  return ipKeyGenerator(req.ip);
-}
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -40,7 +32,6 @@ const sessionLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: "Trop de démarrages de QCM. Réessayez dans quelques minutes." },
-  keyGenerator: rateLimitKey,
   validate: { xForwardedForHeader: false }
 });
 const submissionLimiter = rateLimit({

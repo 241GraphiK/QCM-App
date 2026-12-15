@@ -41,7 +41,6 @@ const submissionLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: "Trop de soumissions. Réessayez dans quelques minutes." },
-  keyGenerator: rateLimitKey,
   validate: { xForwardedForHeader: false }
 });
 

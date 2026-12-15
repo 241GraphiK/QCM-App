@@ -6,8 +6,7 @@
       "Ensemble de programmes destinés à effectuer un traitement sur ordinateur",
       "Une mémoire vive",
       "Ensemble de composants matériels"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Quel est le rôle principal d’un système d’exploitation ?",
@@ -16,8 +15,7 @@
       "Créer des fichiers multimédias",
       "Envoyer des emails",
       "Protéger uniquement contre les virus"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Donnez un exemple de logiciel applicatif.",
@@ -26,8 +24,7 @@
       "Linux",
       "Windows",
       "BIOS"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Windows est un système d’exploitation créé par…",
@@ -36,8 +33,7 @@
       "Apple",
       "Microsoft",
       "IBM"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Quelle combinaison de touches ouvre l’Explorateur Windows ?",
@@ -46,8 +42,7 @@
       "Shift + Esc",
       "Alt + Tab",
       "Ctrl + E"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Le Bureau de Windows sert principalement à…",
@@ -56,8 +51,7 @@
       "Modifier le BIOS",
       "Stocker les fichiers supprimés",
       "Installer des périphériques"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Quel est le rôle de la corbeille ?",
@@ -66,8 +60,7 @@
       "Installer des logiciels",
       "Mettre à jour Windows",
       "Stocker temporairement les fichiers supprimés"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Quelle extension correspond à un fichier Word ?",
@@ -76,8 +69,7 @@
       ".xls",
       ".ppt",
       ".docx"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Android est basé sur quel noyau ?",
@@ -86,8 +78,7 @@
       "Windows",
       "Unix",
       "Linux"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Le menu Démarrer permet de…",
@@ -96,8 +87,7 @@
       "Éteindre l’écran",
       "Changer le disque dur",
       "Modifier le BIOS"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Qu’est-ce qu’un fichier ?",
@@ -106,8 +96,7 @@
       "Une unité de stockage d’informations",
       "Un logiciel système",
       "Un périphérique"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Qu’est-ce qu’un dossier ?",
@@ -116,8 +105,7 @@
       "Un espace de rangement pour fichiers",
       "Un fichier texte",
       "Un logiciel de sécurité"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Quelle est la version actuelle de Windows (2025) ?",
@@ -126,8 +114,7 @@
       "Windows 7",
       "Windows 11",
       "Windows 10"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Linux est développé par…",
@@ -136,8 +123,7 @@
       "Communauté libre",
       "Microsoft",
       "Apple"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Mac OS est conçu par…",
@@ -146,8 +132,7 @@
       "Microsoft",
       "Apple",
       "Google"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Quelle est la différence entre logiciel système et logiciel applicatif ?",
@@ -156,8 +141,7 @@
       "Le logiciel système gère le matériel, le logiciel applicatif aide l’utilisateur à accomplir des tâches",
       "Le logiciel applicatif gère le matériel, le logiciel système aide l’utilisateur",
       "Les deux sont identiques"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Citez deux fonctions principales d’un système d’exploitation.",
@@ -166,8 +150,7 @@
       "Créer des vidéos et envoyer des emails",
       "Gérer les ressources et synchroniser les programmes",
       "Dessiner et imprimer"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Quelle version de Windows a introduit le bouton Démarrer ?",
@@ -176,8 +159,7 @@
       "Windows 3.0",
       "Windows 95",
       "Windows XP"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Quelle version de Windows est réputée pour sa stabilité et sa longévité ?",
@@ -186,8 +168,7 @@
       "Windows Vista",
       "Windows ME",
       "Windows 8"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Quelles sont les caractéristiques essentielles de Windows 11 ?",
@@ -196,8 +177,7 @@
       "Pas de support réseau",
       "Incompatibilité avec les logiciels",
       "Interface texte uniquement"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Qu’est-ce qu’une interface graphique (GUI) ?",
@@ -206,8 +186,7 @@
       "Un système de fichiers",
       "Un antivirus",
       "Une interface avec icônes, fenêtres et menus"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Quelle est la fonction du DNS dans la navigation Internet ?",
@@ -216,8 +195,7 @@
       "Gérer les fichiers locaux",
       "Envoyer des emails",
       "Traduire les noms de domaine en adresses IP"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Comment créer un dossier sous Windows ?",
@@ -226,8 +204,7 @@
       "Clic droit > Nouveau > Dossier",
       "F1",
       "Ctrl + D"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Comment renommer un fichier ?",
@@ -236,8 +213,7 @@
       "Supprimer",
       "Double clic",
       "Clic droit > Renommer"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Quelle est la différence entre copier et couper un fichier ?",
@@ -246,8 +222,7 @@
       "Copier supprime, couper sauvegarde",
       "Aucune différence",
       "Copier renomme, couper compresse"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Qu’est-ce qu’un pilote (driver) ?",
@@ -256,8 +231,7 @@
       "Un programme de traitement de texte",
       "Un logiciel qui permet au système d’exploitation de communiquer avec un périphérique",
       "Un protocole réseau"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Donnez un exemple de logiciel de sécurité.",
@@ -266,8 +240,7 @@
       "Excel",
       "Avast Antivirus",
       "Paint"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Quelle est la fonction de l’Explorateur Windows ?",
@@ -276,8 +249,7 @@
       "Naviguer dans les fichiers et dossiers",
       "Écouter de la musique",
       "Créer des vidéos"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Quelle est la différence entre Word et Excel ?",
@@ -286,8 +258,7 @@
       "Word est pour le texte, Excel pour les tableaux",
       "Ils sont identiques",
       "Word est un antivirus"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Qu’est-ce qu’un antivirus ?",
@@ -296,8 +267,7 @@
       "Un logiciel de traitement de texte",
       "Un logiciel de sécurité qui protège contre les programmes malveillants",
       "Un système d’exploitation"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Pourquoi Windows 95 est-il considéré comme une révolution ?",
@@ -306,8 +276,7 @@
       "Création de l’interface graphique",
       "Introduction du bouton Démarrer et de la barre des tâches",
       "Ajout de l’antivirus intégré"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Comparez Windows et Linux en termes de personnalisation.",
@@ -316,8 +285,7 @@
       "Windows est plus personnalisable que Linux",
       "Windows est open source",
       "Les deux sont identiques"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Pourquoi Mac OS est-il considéré comme sécurisé ?",
@@ -326,8 +294,7 @@
       "Il est basé sur Android",
       "Il est gratuit",
       "Il utilise Windows Defender"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Quelle est la différence entre BIOS et UEFI ?",
@@ -336,8 +303,7 @@
       "BIOS est plus rapide que UEFI",
       "Ils sont identiques",
       "UEFI est plus moderne et graphique que le BIOS"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Quel est le rôle des paramètres Windows 11 dans la sécurité ?",
@@ -346,8 +312,7 @@
       "Configurer les mises à jour, antivirus et confidentialité",
       "Installer des jeux",
       "Changer le clavier"
-    ],
-    "answer": 1
+    ]
   },
   {
     "question": "Pourquoi dit-on que le système d’exploitation est une « couche logicielle » ?",
@@ -356,8 +321,7 @@
       "Il est installé sur un CD",
       "Il est un périphérique",
       "Il se situe entre le matériel et les applications"
-    ],
-    "answer": 3
+    ]
   },
   {
     "question": "Donnez un exemple d’utilisation de Linux dans les serveurs.",
@@ -366,8 +330,7 @@
       "Traitement de texte",
       "Montage vidéo",
       "Jeux vidéo"
-    ],
-    "answer": 0
+    ]
   },
   {
     "question": "Quelle est la différence entre multitâche et multiprogrammation ?",
@@ -376,8 +339,7 @@
       "Multitâche est plus lent",
       "Multitâche exécute plusieurs tâches, multiprogrammation gère plusieurs programmes",
       "Ce sont des synonymes"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Pourquoi la gestion des fichiers est-elle essentielle dans un SE ?",
@@ -386,8 +348,7 @@
       "Pour envoyer des emails",
       "Pour organiser, stocker et accéder aux données efficacement",
       "Pour jouer à des jeux"
-    ],
-    "answer": 2
+    ]
   },
   {
     "question": "Pourquoi les mises à jour régulières sont-elles importantes dans Windows 11 ?",
@@ -396,7 +357,6 @@
       "Pour corriger les failles de sécurité et améliorer les performances",
       "Pour installer des jeux",
       "Pour désactiver les antivirus"
-    ],
-    "answer": 1
+    ]
   }
 ]

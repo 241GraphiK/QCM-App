@@ -1,9 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-// Le générateur natif d’express-rate-limit normalise req.ip et gère IPv6.
-const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
-const net = require("node:net");
+const { rateLimit } = require("express-rate-limit");
+const { rateLimitKey } = require("./lib/rate-limit-key");
 const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
 const { createQuizSession, verifyQuizSession } = require("./lib/quiz-session");
@@ -27,17 +26,6 @@ app.use(cors({
   allowedHeaders: ["Content-Type", "X-Quiz-Session"]
 }));
 app.use(express.json({ limit: "10kb" }));
-
-// Sur Render, les requêtes entrantes passent par Cloudflare.
-// CF-Connecting-IP fournit une seule IP client; on la valide avant usage.
-// Ne pas activer trust proxy globalement ni utiliser X-Forwarded-For brut.
-function rateLimitKey(req) {
-  const cfClientIp = req.get("CF-Connecting-IP");
-  if (typeof cfClientIp === "string" && net.isIP(cfClientIp.trim())) {
-    return ipKeyGenerator(cfClientIp.trim());
-  }
-  return ipKeyGenerator(req.ip);
-}
 
 const sessionLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

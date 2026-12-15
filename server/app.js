@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+// Le générateur natif d’express-rate-limit normalise req.ip et gère IPv6.
 const { rateLimit } = require("express-rate-limit");
 const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");

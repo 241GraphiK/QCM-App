@@ -2,7 +2,6 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
-const net = require("node:net");
 const Result = require("./models/Result");
 const { ALLOWED_MODULES, validateSubmission, calculateScore } = require("./lib/quiz");
 const { createQuizSession, verifyQuizSession } = require("./lib/quiz-session");

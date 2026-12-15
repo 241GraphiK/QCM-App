@@ -18,6 +18,15 @@ app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("X-Frame-Options", "DENY");
+  // API JSON/plain text: aucune ressource active ou intégration dans une frame.
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+  );
+  // Render termine TLS en amont; HSTS s'applique aux accès HTTPS du service.
+  res.setHeader("Strict-Transport-Security", "max-age=31536000");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("X-Permitted-Cross-Domain-Policies", "none");
   next();
 });
 app.use(cors({

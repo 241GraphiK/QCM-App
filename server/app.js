@@ -13,17 +13,12 @@ const ALLOWED_ORIGINS = [
   "http://localhost:5500" // Accès local temporaire pour les tests frontend sur staging.
 ];
 
-// Render fait transiter les requêtes publiques par Cloudflare.
-// On utilise CF-Connecting-IP (adresse client normalisée par Cloudflare),
-// sans faire confiance à X-Forwarded-For ni activer trust proxy globalement.
+// Ne pas faire confiance aux en-têtes IP fournis par le client.
+// Sans topologie de proxy vérifiée, req.ip reste l'adresse du pair réseau
+// vu par Node/Render. Elle peut être partagée entre plusieurs visiteurs,
+// mais ne peut pas être remplacée par X-Forwarded-For ou CF-Connecting-IP.
 function rateLimitKey(req) {
-  const cfClientIp = req.get("CF-Connecting-IP");
-  if (typeof cfClientIp === "string" && net.isIP(cfClientIp.trim())) {
-    return ipKeyGenerator(cfClientIp.trim());
-  }
-  // Repli conservateur : req.ip (proxy Render), donc limitation partagée
-  // plutôt qu'une confiance accordée à un en-tête absent ou invalide.
-  return req.ip;
+  return ipKeyGenerator(req.ip);
 }
 
 app.disable("x-powered-by");
